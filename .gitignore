@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets
+.anthropic_key
+.env
+
+# Generated files
+config-pipeline/configs/
+
+# Temporary files
+*.log

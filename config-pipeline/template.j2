@@ -1,0 +1,8 @@
+hostname {{ device.hostname }}
+
+{% for interface in device.interfaces %}
+interface {{ interface.name }}
+ description Configured by ashdariz and chicken nuggets
+ ip address {{ interface.ip }}
+ no shutdown
+{% endfor %}

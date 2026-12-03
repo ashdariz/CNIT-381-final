@@ -1,0 +1,30 @@
+devices:
+  - hostname: Router1
+    interfaces:
+      - name: Loopback0
+        ip: 10.10.10.101/32
+      - name: Loopback1
+        ip: 10.10.10.201/32
+
+
+  - hostname: Router2
+    interfaces:
+      - name: Loopback0
+        ip: 10.10.10.102/32
+      - name: Loopback1
+        ip: 10.10.10.202/32
+
+
+  - hostname: Router3
+    interfaces:
+      - name: Loopback0
+        ip: 10.10.10.103/32
+      - name: Loopback1
+        ip: 10.10.10.203/32
+
+
+  - hostname: Switch1
+    interfaces: []
+
+  - hostname: Switch2
+    interfaces: []
