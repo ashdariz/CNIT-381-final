@@ -1,0 +1,32 @@
+
+---
+- name: Configure base settings on all Cisco devices
+  hosts: cisco
+  gather_facts: false
+
+  tasks:
+    - name: Configure hostname and login banner
+      cisco.ios.ios_config:
+        lines:
+          - "banner motd # Authorized access only - CNIT 381 Final Project #"
+        before:
+          - "hostname {{ inventory_hostname }}"
+
+    - name: Configure interface descriptions and IP addresses
+      cisco.ios.ios_config:
+        parents: "interface {{ item.name }}"
+        lines: "{{ item_lines }}"
+      vars:
+        item_lines: >-
+          {{
+            ['description ' ~ item.description]
+            +
+            (
+              ['ip address ' ~ item.ip_address ~ ' ' ~ item.subnet_mask]
+              if item.ip_address is defined
+              else []
+            )
+          }}
+      loop: "{{ interfaces | default([]) }}"
+      loop_control:
+        label: "{{ item.name }}"
