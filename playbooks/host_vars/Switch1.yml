@@ -1,0 +1,7 @@
+interfaces:
+  - name: GigabitEthernet1/0/1
+    description: Link to R1
+  - name: GigabitEthernet1/0/2
+    description: Link to S2
+  - name: GigabitEthernet1/0/13
+    description: Link to PC

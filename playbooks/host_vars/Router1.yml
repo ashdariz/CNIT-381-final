@@ -1,0 +1,13 @@
+interfaces:
+  - name: GigabitEthernet0/0/0
+    description: Link to R3 g0/0/0
+    ip_address: 10.10.10.1
+    subnet_mask: 255.255.255.0
+  - name: Serial0/1/0
+    description: Link to R2 s0/1/0
+    ip_address: 10.10.12.1 255.255.255.252
+    subnet_mask: 255.255.255.252
+  - name: Serial0/1/1
+    description: Link to R3 s0/1/0
+    ip_address: 10.10.13.2
+    subnet_mask: 255.255.255.252
