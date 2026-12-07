@@ -42,7 +42,7 @@ jobs:
               uses: actions/upload-artifact@v4
               with:
                 name: generated-network-configs
-                path: config-pipeline/generated/
+                path: config-pipeline/configs/
                 if-no-files-found: error
 
 
