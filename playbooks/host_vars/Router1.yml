@@ -17,15 +17,15 @@ eigrp_as: 100
 
 loopbacks:
   - number: 0
-    ip: 10.10.101.1
+    ip: 10.10.111.1
     mask: 255.255.255.255
 
   - number: 1
-    ip: 10.10.102.1
+    ip: 10.10.112.1
     mask: 255.255.255.255
 
   - number: 2
-    ip: 10.10.103.1
+    ip: 10.10.113.1
     mask: 255.255.255.255
 
 eigrp_networks:
