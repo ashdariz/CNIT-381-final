@@ -5,3 +5,14 @@ interfaces:
     description: Link to S2
   - name: GigabitEthernet1/0/13
     description: Link to PC
+
+vlans:
+  - id: 10
+    name: DATA
+  - id: 20
+    name: VOICE
+  - id: 99
+    name: MANAGEMENT
+
+trunk_interfaces:
+  - GigabitEthernet1/0/2
