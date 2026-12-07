@@ -11,8 +11,8 @@ interfaces:
     description: Link to R3 s0/1/0
     ip_address: 10.10.13.2
     subnet_mask: 255.255.255.252
-    
-    
+
+
 eigrp_as: 100
 
 loopbacks:
