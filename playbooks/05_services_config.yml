@@ -1,0 +1,16 @@
+
+---
+- name: Configure network services on all devices
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Configure NTP server
+      cisco.ios.ios_config:
+        lines:
+          - ntp server time.google.com
+
+    - name: Configure logging buffer
+      cisco.ios.ios_config:
+        lines:
+          - logging buffered 16384
