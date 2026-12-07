@@ -1,0 +1,28 @@
+---
+- name: Configure EIGRP on all three routers
+  hosts: routers
+  gather_facts: false
+
+  tasks:
+    - name: Configure three loopback interfaces
+      cisco.ios.ios_config:
+        parents: "interface Loopback{{ item.number }}"
+        lines:
+          - "description CNIT381 EIGRP Loopback"
+          - "ip address {{ item.ip }} {{ item.mask }}"
+      loop: "{{ loopbacks }}"
+      loop_control:
+        label: "Loopback{{ item.number }}"
+
+    - name: Configure EIGRP autonomous system 100
+      cisco.ios.ios_config:
+        parents: "router eigrp {{ eigrp_as }}"
+        lines: >-
+          {{
+            eigrp_networks
+            | map(attribute='network')
+            | zip(eigrp_networks | map(attribute='wildcard'))
+            | map('join', ' ')
+            | map('regex_replace', '^(.*)$', 'network \1')
+            | list
+          }}
