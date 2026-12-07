@@ -299,6 +299,9 @@ ip http secure-server
 ip route 0.0.0.0 0.0.0.0 10.10.10.1
 !
 !
+restconf
+!
+ip http secure-server
 !
 !
 !
